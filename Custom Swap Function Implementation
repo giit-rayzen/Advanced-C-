@@ -1,0 +1,26 @@
+
+#include <iostream>
+#include<utility>
+#include<string>
+using namespace std;
+
+template <typename T>
+
+//my custom swap function for all data types
+void mySwap(T& a,T& b){
+   // T temp=a; //copying(heavy operation =>slow)
+  T temp=std::move(a); //just giving ownership to temp no copying=>fast
+  a=std::move(b);
+  b=std::move(temp);
+}
+
+int main() {
+    int x=2,y=8;
+    string s="gaurav",t="kanojiya";
+    mySwap(x,y);
+    cout<<x<<" "<<y<<'\n';
+    mySwap(s,t);
+    cout<<s<<" "<<t;
+   
+    return 0;
+}
