@@ -1,0 +1,20 @@
+Task: Create a User class with private password storage and a verifyPassword() method.
+
+class User{
+string username;
+string password;
+public:
+User(const string& u,const string& p):username(u),password(p){}
+
+bool verifyPassword(const string& input) const {
+        return input == password;
+    }
+    string getUsername() const { return username; }
+};
+
+int main() {
+    User u("Gaurav", "6394$");
+    cout << "Login success? " << boolalpha << u.verifyPassword("secret123") << "\n";
+}
+
+};
